@@ -1,1 +1,432 @@
+/* =================================
+   JAYDEB MOVIE PLAY
+   MAIN STYLE CSS
+================================= */
 
+:root {
+    --bg: #080d18;
+    --card: #111b2d;
+    --card2: #17243a;
+    --primary: #e50914;
+    --primary-hover: #ff2631;
+    --text: #ffffff;
+    --muted: #aab6c8;
+    --border: #26354d;
+    --success: #16c784;
+    --radius: 12px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    line-height: 1.5;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* HEADER */
+
+.header {
+    width: 100%;
+    min-height: 65px;
+    background: #101827;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 5%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: .5px;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.nav a {
+    color: var(--muted);
+    font-size: 14px;
+    transition: .2s;
+}
+
+.nav a:hover,
+.nav a.active {
+    color: white;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    width: 92%;
+    max-width: 1250px;
+    margin: auto;
+    padding: 25px 0;
+}
+
+.section-title {
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+/* SEARCH */
+
+.search-box {
+    display: flex;
+    width: 100%;
+    max-width: 550px;
+    margin: 20px auto;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    overflow: hidden;
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px 18px;
+    color: white;
+    background: transparent;
+    border: none;
+    outline: none;
+}
+
+.search-box button {
+    background: var(--primary);
+    color: white;
+    padding: 0 20px;
+}
+
+/* MOVIE GRID */
+
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.movie-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: transform .25s, border-color .25s;
+}
+
+.movie-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+}
+
+.movie-poster {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    background: var(--card2);
+}
+
+.movie-info {
+    padding: 12px;
+}
+
+.movie-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.movie-meta {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 10px;
+}
+
+.watch-btn {
+    display: block;
+    text-align: center;
+    padding: 9px;
+    background: var(--primary);
+    color: white;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    transition: .2s;
+}
+
+.watch-btn:hover {
+    background: var(--primary-hover);
+}
+
+/* BUTTONS */
+
+.btn {
+    display: inline-block;
+    padding: 11px 20px;
+    border-radius: 7px;
+    color: white;
+    background: var(--primary);
+    font-weight: 600;
+    transition: .2s;
+}
+
+.btn:hover {
+    background: var(--primary-hover);
+}
+
+.btn-secondary {
+    background: var(--card2);
+    border: 1px solid var(--border);
+}
+
+/* FORMS */
+
+.form-box {
+    width: 100%;
+    max-width: 450px;
+    margin: 40px auto;
+    padding: 25px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.form-box h2 {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 7px;
+    color: var(--muted);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    color: white;
+    background: #0b1322;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--primary);
+}
+
+.form-box .btn {
+    width: 100%;
+}
+
+/* DASHBOARD */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.stat-card {
+    padding: 22px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.stat-card h3 {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.stat-card .number {
+    font-size: 28px;
+    font-weight: 800;
+    margin-top: 8px;
+}
+
+/* TABLE */
+
+.table-wrap {
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card);
+    min-width: 550px;
+}
+
+th,
+td {
+    padding: 13px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    background: var(--card2);
+    font-size: 13px;
+}
+
+td {
+    font-size: 13px;
+}
+
+/* WATCH PAGE */
+
+.video-container {
+    width: 100%;
+    max-width: 950px;
+    margin: 20px auto;
+    aspect-ratio: 16 / 9;
+    background: black;
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.video-container iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.watch-details {
+    max-width: 950px;
+    margin: auto;
+    padding: 15px 0;
+}
+
+/* FOOTER */
+
+.footer {
+    margin-top: 50px;
+    padding: 25px 15px;
+    text-align: center;
+    color: var(--muted);
+    background: #101827;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+}
+
+/* EMPTY STATE */
+
+.empty-state {
+    text-align: center;
+    padding: 45px 15px;
+    color: var(--muted);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+    .movie-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .header {
+        padding: 12px 4%;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .nav {
+        gap: 12px;
+    }
+
+    .nav a {
+        font-size: 12px;
+    }
+
+    .movie-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .movie-info {
+        padding: 8px;
+    }
+
+    .movie-title {
+        font-size: 12px;
+    }
+
+    .watch-btn {
+        font-size: 11px;
+        padding: 8px 4px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .container {
+        width: 94%;
+    }
+}
+
+@media (max-width: 400px) {
+    .movie-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
