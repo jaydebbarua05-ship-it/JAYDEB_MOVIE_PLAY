@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>JAYDEB MOVIE PLAY</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#090d16;
+ color:#f4f6fb;
+ font-family:Arial,sans-serif
+}
+header{
+ background:#111827;
+ padding:23px;
+ text-align:center;
+ border-bottom:1px solid #263246
+}
+h1{margin:0;color:#ff3434}
+header p{color:#aab6c8;margin:8px 0 0}
+main{width:min(1100px,94%);margin:25px auto}
+.top{display:flex;align-items:center;gap:12px}
+.categories{
+ display:flex;
+ gap:9px;
+ overflow-x:auto;
+ padding:12px 0;
+ margin-top:10px;
+ scrollbar-width:thin
+}
+.cat-btn{
+ flex-shrink:0;
+ border:1px solid #35445b;
+ background:#141d2d;
+ color:#e8edf6;
+ padding:10px 15px;
+ border-radius:20px;
+ cursor:pointer;
+ font-size:14px;
+ font-weight:bold
+}
+.cat-btn.active{
+ background:#e52632;
+ border-color:#e52632;
+ color:white
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(155px,1fr));
+ gap:17px;
+ margin-top:20px
+}
+.movie{
+ background:#141d2d;
+ border:1px solid #29384e;
+ border-radius:12px;
+ overflow:hidden
+}
+.poster{
+ width:100%;
+ aspect-ratio:2/3;
+ object-fit:cover;
+ background:#202b3b
+}
+.noimg{
+ aspect-ratio:2/3;
+ display:grid;
+ place-items:center;
+ color:#8c9bb0
+}
+.info{padding:11px}
+.info h3{font-size:15px;margin:0 0 10px}
+.play{
+ display:block;
+ text-align:center;
+ text-decoration:none;
+ background:#e52632;
+ color:white;
+ padding:10px;
+ border-radius:7px;
+ font-weight:bold
+}
+.empty{
+ color:#9aa8bb;
+ text-align:center;
+ padding:40px
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🎬 JAYDEB MOVIE PLAY</h1>
+<p>Watch your movie collection</p>
+</header>
+
+<main>
+
+<div class="top">
+<h2>Movies</h2>
+</div>
+
+<div class="categories" id="categories">
+<button class="cat-btn active" data-category="all">All Movies</button>
+<button class="cat-btn" data-category="Bollywood">Bollywood</button>
+<button class="cat-btn" data-category="Hollywood">Hollywood</button>
+<button class="cat-btn" data-category="Bhojpuri">Bhojpuri</button>
+<button class="cat-btn" data-category="Odia">Odia</button>
+<button class="cat-btn" data-category="South Indian">South Indian</button>
+<button class="cat-btn" data-category="Bengali">Bengali</button>
+<button class="cat-btn" data-category="Punjabi">Punjabi</button>
+<button class="cat-btn" data-category="Cartoon Movies">Cartoon Movies</button>
+<button class="cat-btn" data-category="Web Series">Web Series</button>
+<button class="cat-btn" data-category="Hindi Dubbed">Hindi Dubbed</button>
+</div>
+
+{% if movies %}
+<div class="grid" id="movieGrid">
+
+{% for m in movies %}
+<article class="movie" data-category="{{m.category|default('', true)}}">
+
+{% if m.poster %}
+<img class="poster" src="{{m.poster}}" alt="{{m.title}} poster">
+{% else %}
+<div class="noimg">No Poster</div>
+{% endif %}
+
+<div class="info">
+<h3>{{m.title}}</h3>
+<a class="play" href="{{url_for('watch',movie_id=m.id)}}">
+▶ PLAY
+</a>
+</div>
+
+</article>
+{% endfor %}
+
+</div>
+<div class="empty" id="noMovies" style="display:none">
+इस Category में अभी कोई Movie नहीं है।
+</div>
+{% else %}
+<div class="empty">
+अभी कोई Movie नहीं जोड़ी गई है।
+</div>
+{% endif %}
+
+</main>
+
+<script>
+const buttons = document.querySelectorAll(".cat-btn");
+const movies = document.querySelectorAll(".movie");
+const noMovies = document.getElementById("noMovies");
+
+function normalizeCategory(value){
+ value = (value || "").trim().toLowerCase();
+
+ if(value === "bollywood movies") return "bollywood";
+ if(value === "cartoon" || value === "cartoons") return "cartoon movies";
+ if(value === "south" || value === "south indian movies") return "south indian";
+
+ return value;
+}
+
+buttons.forEach(button => {
+ button.addEventListener("click", function(){
+
+ buttons.forEach(b => b.classList.remove("active"));
+ this.classList.add("active");
+
+ const selected = normalizeCategory(this.dataset.category);
+ let visibleCount = 0;
+
+ movies.forEach(movie => {
+ const category = normalizeCategory(movie.dataset.category);
+
+ const show = selected === "all" || category === selected;
+
+ movie.style.display = show ? "" : "none";
+
+ if(show) visibleCount++;
+ });
+
+ if(noMovies){
+ noMovies.style.display = visibleCount === 0 ? "block" : "none";
+ }
+
+ });
+});
+</script>
+
+</body>
+</html>

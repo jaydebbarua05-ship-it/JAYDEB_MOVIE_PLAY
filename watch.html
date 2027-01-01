@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
+<title>{{ movie.title }} - JAYDEB MOVIE PLAY</title>
+
+<style>
+* { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    min-height: 100%;
+    background: #090d16;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+body { overflow-x: hidden; }
+
+.wrap {
+    width: min(950px, 94%);
+    margin: 25px auto;
+}
+
+a { color: #ff8b91; }
+
+.player {
+    margin-top: 18px;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: black;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.player iframe,
+.player video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: black;
+}
+
+.player video {
+    object-fit: contain;
+}
+
+.desc {
+    color: #aab6c8;
+    line-height: 1.6;
+}
+
+/* Native fullscreen */
+.player iframe:fullscreen,
+.player video:fullscreen,
+.player iframe:-webkit-full-screen,
+.player video:-webkit-full-screen {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: black;
+    border-radius: 0;
+}
+
+/* Fullscreen landscape layout */
+body.video-landscape {
+    background: black;
+    overflow: hidden;
+}
+
+body.video-landscape .wrap {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    z-index: 99999;
+}
+
+body.video-landscape .wrap > p,
+body.video-landscape .wrap > h1,
+body.video-landscape .wrap > .desc {
+    display: none !important;
+}
+
+body.video-landscape .player {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    aspect-ratio: auto;
+    border-radius: 0;
+}
+
+body.video-landscape .player iframe,
+body.video-landscape .player video {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+    background: black;
+}
+
+body.video-landscape .player video {
+    object-fit: contain;
+}
+
+/* Normal mobile landscape */
+@media screen and (orientation: landscape) and (max-height: 500px) {
+    .wrap {
+        width: 100%;
+        margin: 0;
+    }
+
+    .player {
+        border-radius: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+<p><a href="/">← Back to Movies</a></p>
+
+<h1>{{ movie.title }}</h1>
+
+{% if movie.description %}
+<p class="desc">{{ movie.description }}</p>
+{% endif %}
+
+<div class="player" id="moviePlayer">
+
+{% if youtube_id %}
+
+<iframe
+id="youtubeFrame"
+src="https://www.youtube.com/embed/{{ youtube_id }}?rel=0&playsinline=1"
+title="{{ movie.title }}"
+referrerpolicy="strict-origin-when-cross-origin"
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+allowfullscreen>
+</iframe>
+
+{% else %}
+
+<video
+id="movieVideo"
+controls
+playsinline
+webkit-playsinline
+src="{{ movie.video_link }}">
+</video>
+
+{% endif %}
+
+</div>
+</div>
+
+<script>
+(() => {
+
+const player = document.getElementById("moviePlayer");
+const video = document.getElementById("movieVideo");
+const frame = document.getElementById("youtubeFrame");
+
+let landscapeActive = false;
+let orientationLocked = false;
+
+async function enterLandscape() {
+
+    if (landscapeActive) return;
+
+    landscapeActive = true;
+    document.body.classList.add("video-landscape");
+
+    if (screen.orientation &&
+        typeof screen.orientation.lock === "function") {
+
+        try {
+            await screen.orientation.lock("landscape");
+            orientationLocked = true;
+        } catch (error) {
+            orientationLocked = false;
+        }
+    }
+}
+
+function exitLandscape() {
+
+    if (!landscapeActive) return;
+
+    landscapeActive = false;
+    document.body.classList.remove("video-landscape");
+
+    if (orientationLocked &&
+        screen.orientation &&
+        typeof screen.orientation.unlock === "function") {
+
+        try {
+            screen.orientation.unlock();
+        } catch (error) {}
+    }
+
+    orientationLocked = false;
+}
+
+function checkFullscreen() {
+
+    const fullscreen =
+        document.fullscreenElement === player ||
+        document.fullscreenElement === video ||
+        document.fullscreenElement === frame ||
+        document.webkitFullscreenElement === player ||
+        document.webkitFullscreenElement === video ||
+        document.webkitFullscreenElement === frame ||
+        (video && video.webkitDisplayingFullscreen === true);
+
+    if (fullscreen) {
+        enterLandscape();
+    } else {
+        exitLandscape();
+    }
+}
+
+document.addEventListener("fullscreenchange", checkFullscreen);
+document.addEventListener("webkitfullscreenchange", checkFullscreen);
+
+if (video) {
+
+    video.addEventListener("webkitbeginfullscreen", enterLandscape);
+    video.addEventListener("webkitendfullscreen", exitLandscape);
+
+}
+
+window.addEventListener("orientationchange", () => {
+    if (!landscapeActive) return;
+});
+
+window.addEventListener("pagehide", exitLandscape);
+
+})();
+</script>
+
+</body>
+</html>
