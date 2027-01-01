@@ -33,6 +33,21 @@ body {
     width: min(390px, 100%);
 }
 
+/* PROFILE PICTURE */
+.profile-picture {
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.profile-picture img {
+    width: 115px;
+    height: 115px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #ff3440;
+    box-shadow: 0 0 18px rgba(255, 52, 64, 0.35);
+}
+
 .login-box h2 {
     text-align: center;
     margin-bottom: 22px;
@@ -91,6 +106,14 @@ body {
 <body>
 
 <div class="login-box">
+
+    <!-- YOUR PROFILE PHOTO -->
+    <div class="profile-picture">
+        <img
+            src="./images/my-photo.jpg"
+            alt="Admin Profile Picture"
+        >
+    </div>
 
     <h2>🔐 Admin Login</h2>
 
