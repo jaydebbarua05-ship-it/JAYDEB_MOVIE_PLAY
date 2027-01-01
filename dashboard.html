@@ -6,368 +6,215 @@
 <meta name="theme-color" content="#090d16">
 
 <title>Admin Dashboard - JAYDEB MOVIE PLAY</title>
+
 <link rel="stylesheet" href="style.css">
 
 <style>
-* {
-    box-sizing: border-box;
+.dashboard-header {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-bottom:25px;
 }
 
-body {
-    margin: 0;
-    background: #090d16;
-    color: white;
-    font-family: Arial, sans-serif;
+.dashboard-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+    margin:20px 0;
 }
 
-header {
-    background: #141d2d;
-    padding: 18px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    border-bottom: 1px solid #29384e;
+.stat-card {
+    background:#141d2d;
+    border:1px solid #29384e;
+    border-radius:12px;
+    padding:20px;
 }
 
-header h2 {
-    margin: 0;
-    color: #ff3440;
+.stat-card h3 {
+    color:#9aa8bb;
+    font-size:14px;
 }
 
-header a {
-    color: white;
-    text-decoration: none;
-    background: #e52632;
-    padding: 10px 15px;
-    border-radius: 7px;
+.stat-card strong {
+    display:block;
+    font-size:30px;
+    margin-top:10px;
 }
 
-.container {
-    width: min(750px, 94%);
-    margin: 30px auto;
+.action-grid {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
 }
 
-.panel {
-    background: #141d2d;
-    border: 1px solid #29384e;
-    border-radius: 14px;
-    padding: 25px;
+.action-card {
+    display:block;
+    background:#141d2d;
+    border:1px solid #29384e;
+    padding:20px;
+    border-radius:12px;
+    transition:.2s;
 }
 
-.panel h2 {
-    margin-top: 0;
-    color: #ff858b;
+.action-card:hover {
+    border-color:#e52632;
+    transform:translateY(-3px);
 }
 
-.note {
-    background: #202d40;
-    border-left: 4px solid #ff3440;
-    padding: 13px;
-    line-height: 1.6;
-    font-size: 14px;
-    border-radius: 5px;
+.action-card h3 {
+    margin:0 0 8px;
 }
 
-label {
-    display: block;
-    margin-top: 18px;
-    margin-bottom: 7px;
-    font-weight: bold;
+.action-card p {
+    color:#9aa8bb;
+    font-size:13px;
 }
 
-input, select, textarea {
-    width: 100%;
-    padding: 13px;
-    background: #080e19;
-    color: white;
-    border: 1px solid #40516b;
-    border-radius: 8px;
-    outline: none;
-    font-size: 15px;
+.status {
+    color:#8de0a5;
+    font-size:13px;
 }
 
-input:focus, select:focus, textarea:focus {
-    border-color: #ff3440;
+.notice {
+    background:#202b3d;
+    border-radius:9px;
+    padding:14px;
+    margin:20px 0;
+    color:#c2cede;
+    font-size:13px;
 }
 
-input[readonly] {
-    color: #55d6ff;
-    border-color: #267b98;
-}
+@media(max-width:600px) {
+    .dashboard-grid {
+        grid-template-columns:repeat(2,1fr);
+    }
 
-textarea {
-    min-height: 100px;
-    resize: vertical;
-}
-
-button {
-    width: 100%;
-    margin-top: 22px;
-    padding: 14px;
-    border: none;
-    border-radius: 8px;
-    background: #e52632;
-    color: white;
-    font-weight: bold;
-    font-size: 16px;
-    cursor: pointer;
-}
-
-button:hover {
-    background: #ff3440;
-}
-
-.secondary {
-    background: #34445c;
-}
-
-#posterPreview {
-    display: none;
-    width: 140px;
-    max-height: 200px;
-    object-fit: cover;
-    margin-top: 12px;
-    border-radius: 8px;
-    border: 2px solid #40516b;
-}
-
-#message {
-    margin-top: 15px;
-    line-height: 1.5;
-    font-size: 14px;
-}
-
-footer {
-    text-align: center;
-    padding: 25px;
-    color: #8290a5;
-    font-size: 13px;
+    .action-grid {
+        grid-template-columns:1fr;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<header>
-    <h2>JAYDEB MOVIE PLAY</h2>
-    <a href="index.html">View Website</a>
+<header class="header">
+    <a href="index.html" class="logo">JAYDEB MOVIE PLAY</a>
+    <a href="index.html" class="btn btn-secondary">Website</a>
 </header>
 
-<div class="container">
+<main class="container">
 
-<div class="panel">
+<div class="dashboard-header">
+    <div>
+        <h2>Admin Dashboard</h2>
+        <p class="status">● Dashboard Ready</p>
+    </div>
 
-<h2>Movie Management</h2>
-
-<p class="note">
-यहां नई मूवी की जानकारी, पोस्टर और YouTube वीडियो लिंक दर्ज करें।
-<br><br>
-ध्यान दें: GitHub Pages पर यह फॉर्म अपने आप movies.json में बदलाव नहीं कर सकता। वास्तविक सेव करने के लिए सुरक्षित GitHub Actions सिस्टम जरूरी है।
-</p>
-
-<h2>Add New Movie</h2>
-
-<form id="movieForm">
-
-<label for="movieId">Movie ID</label>
-<input
-    type="text"
-    id="movieId"
-    name="id"
-    readonly
-    required
->
-
-<button type="button" class="secondary" id="generateBtn">
-Generate New Movie ID
-</button>
-
-<label for="movieName">Movie Name</label>
-<input
-    type="text"
-    id="movieName"
-    name="title"
-    placeholder="Enter Movie Name"
-    required
->
-
-<label for="releaseYear">Release Year</label>
-<input
-    type="number"
-    id="releaseYear"
-    name="release_year"
-    placeholder="2027"
-    min="1900"
-    max="2100"
->
-
-<label for="category">Category</label>
-<select id="category" name="category" required>
-    <option value="">Select Category</option>
-    <option>Bollywood</option>
-    <option>Hollywood</option>
-    <option>Bhojpuri</option>
-    <option>Odia</option>
-    <option>South Indian</option>
-    <option>Bengali</option>
-    <option>Punjabi</option>
-    <option>Cartoon Movies</option>
-    <option>Web Series</option>
-    <option>Hindi Dubbed</option>
-</select>
-
-<label for="language">Language</label>
-<select id="language" name="language" required>
-    <option value="">Select Language</option>
-    <option>Hindi</option>
-    <option>English</option>
-    <option>Odia</option>
-    <option>Bengali</option>
-    <option>Bhojpuri</option>
-    <option>Punjabi</option>
-    <option>Other</option>
-</select>
-
-<label for="poster">Movie Poster</label>
-<input
-    type="file"
-    id="poster"
-    name="poster"
-    accept="image/jpeg,image/png,image/webp"
->
-
-<p style="font-size:12px;color:#aab6c8">
-JPG, PNG या WEBP | अधिकतम 5 MB
-</p>
-
-<img id="posterPreview" alt="Poster Preview">
-
-<label for="videoLink">YouTube Video URL</label>
-<input
-    type="url"
-    id="videoLink"
-    name="video_link"
-    placeholder="https://youtu.be/xxxxxxxxxxx"
-    required
->
-
-<label for="description">Description</label>
-<textarea
-    id="description"
-    name="description"
-    placeholder="Enter Movie Description"
-></textarea>
-
-<button type="submit">ADD MOVIE</button>
-
-</form>
-
-<p id="message" role="status"></p>
-
-</div>
+    <button class="btn" id="logoutBtn">
+        LOGOUT
+    </button>
 </div>
 
-<footer>
-JAYDEB MOVIE PLAY
+<div class="dashboard-grid">
+
+    <div class="stat-card">
+        <h3>Total Movies</h3>
+        <strong id="totalMovies">0</strong>
+    </div>
+
+    <div class="stat-card">
+        <h3>YouTube Movies</h3>
+        <strong id="youtubeMovies">0</strong>
+    </div>
+
+    <div class="stat-card">
+        <h3>Direct MP4</h3>
+        <strong id="mp4Movies">0</strong>
+    </div>
+
+</div>
+
+<div class="notice" id="dashboardMessage">
+    Movie information is loading...
+</div>
+
+<h2 class="section-title">Movie Management</h2>
+
+<div class="action-grid">
+
+    <a href="admin.html" class="action-card">
+        <h3>➕ Add New Movie</h3>
+        <p>नई Movie और Poster जोड़ें।</p>
+    </a>
+
+    <a href="admin.html" class="action-card">
+        <h3>🎬 Manage Movies</h3>
+        <p>Movie List और Delete Management खोलें।</p>
+    </a>
+
+    <a href="index.html" class="action-card">
+        <h3>🌐 View Website</h3>
+        <p>मुख्य वेबसाइट देखें।</p>
+    </a>
+
+    <a href="data/movies.json" target="_blank" class="action-card">
+        <h3>📁 Movie Database</h3>
+        <p>Movies JSON Database देखें।</p>
+    </a>
+
+</div>
+
+</main>
+
+<footer class="footer">
+    © 2027 JAYDEB MOVIE PLAY
 </footer>
 
+<script src="script.js"></script>
+
 <script>
-const movieForm = document.getElementById("movieForm");
-const movieId = document.getElementById("movieId");
-const posterInput = document.getElementById("poster");
-const posterPreview = document.getElementById("posterPreview");
-const message = document.getElementById("message");
+document.addEventListener("DOMContentLoaded", async function() {
 
-function generateMovieID() {
-    const bytes = new Uint8Array(6);
-    crypto.getRandomValues(bytes);
+    const message = document.getElementById("dashboardMessage");
 
-    movieId.value = Array.from(bytes)
-        .map(byte => byte.toString(16).padStart(2, "0"))
-        .join("");
-}
+    try {
 
-generateMovieID();
+        const movies = await getMovies();
 
-document.getElementById("generateBtn")
-    .addEventListener("click", generateMovieID);
+        document.getElementById("totalMovies").textContent =
+            movies.length;
 
-let previewURL = "";
+        document.getElementById("youtubeMovies").textContent =
+            movies.filter(movie =>
+                /youtube\.com|youtu\.be/i.test(movie.youtube_url || movie.video_link || "")
+            ).length;
 
-posterInput.addEventListener("change", function() {
-    const file = this.files[0];
+        document.getElementById("mp4Movies").textContent =
+            movies.filter(movie =>
+                /\.mp4(?:$|\?)/i.test(movie.video_link || movie.youtube_url || "")
+            ).length;
 
-    if (previewURL) {
-        URL.revokeObjectURL(previewURL);
-        previewURL = "";
+        message.textContent = "Movie database loaded successfully.";
+
+    } catch (error) {
+
+        message.textContent = "Movie database loading failed.";
+
     }
 
-    posterPreview.style.display = "none";
-
-    if (!file) return;
-
-    const allowedTypes = [
-        "image/jpeg",
-        "image/png",
-        "image/webp"
-    ];
-
-    if (!allowedTypes.includes(file.type)) {
-        message.textContent = "Only JPG, PNG and WEBP images are allowed.";
-        this.value = "";
-        return;
-    }
-
-    if (file.size > 5 * 1024 * 1024) {
-        message.textContent = "Poster size must be less than 5 MB.";
-        this.value = "";
-        return;
-    }
-
-    previewURL = URL.createObjectURL(file);
-    posterPreview.src = previewURL;
-    posterPreview.style.display = "block";
-    message.textContent = "";
 });
 
-movieForm.addEventListener("submit", function(event) {
-    event.preventDefault();
+document.getElementById("logoutBtn").addEventListener("click", function() {
 
-    message.style.color = "#ff9ca3";
-
-    const movie = {
-        id: movieId.value,
-        title: document.getElementById("movieName").value.trim(),
-        release_year: document.getElementById("releaseYear").value,
-        category: document.getElementById("category").value,
-        language: document.getElementById("language").value,
-        video_link: document.getElementById("videoLink").value.trim(),
-        description: document.getElementById("description").value.trim()
-    };
-
-    const poster = posterInput.files[0];
-
-    if (!movie.id || !movie.title || !movie.category ||
-        !movie.language || !movie.video_link) {
-        message.textContent = "Please fill all required fields.";
-        return;
+    if (confirm("क्या आप Logout करना चाहते हैं?")) {
+        sessionStorage.removeItem("adminLoggedIn");
+        window.location.href = "login.html";
     }
 
-    if (poster && poster.size > 5 * 1024 * 1024) {
-        message.textContent = "Poster size must be less than 5 MB.";
-        return;
-    }
-
-    message.textContent =
-        "Movie details ready. Secure GitHub Actions saving system is not connected yet.";
-
-    console.log("Movie details:", movie);
-
-    if (poster) {
-        console.log("Poster file:", poster.name);
-    }
 });
 </script>
 
