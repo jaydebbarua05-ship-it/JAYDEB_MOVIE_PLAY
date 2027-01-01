@@ -39,13 +39,11 @@ async function getMovies() {
         }
 
         movieLoadError = "";
-
         return movies;
 
     } catch (error) {
         console.error("Movie loading error:", error);
         movieLoadError = error.message;
-
         return [];
     }
 }
@@ -112,24 +110,23 @@ function getYouTubeEmbed(url) {
 }
 
 // -------------------------------------
-// POSTER URL
+// POSTER URL - FIXED
 // -------------------------------------
 
 function getPoster(movie) {
 
-    // Match existing GitHub poster filenames
     const title = String(movie.title || "").toLowerCase();
 
     if (title.includes("ghatak")) {
-        return POSTER_FOLDER + "Ghatak%20.jpg";
+        return POSTER_FOLDER + "Ghatak.jpg";
     }
 
     if (title.includes("loc kargil")) {
-        return POSTER_FOLDER + "LOC%20Kargil.jpg";
+        return POSTER_FOLDER + "LOC_Kargil.jpg";
     }
 
     if (title.includes("creature")) {
-        return POSTER_FOLDER + "CREATURE%20.jpg";
+        return POSTER_FOLDER + "CREATURE.jpg";
     }
 
     if (title.includes("bhool bhulaiyaa")) {
@@ -137,7 +134,7 @@ function getPoster(movie) {
     }
 
     if (title.includes("shaapit")) {
-        return POSTER_FOLDER + "Shaapit%20.jpg";
+        return POSTER_FOLDER + "Shaapit.jpg";
     }
 
     if (movie.poster_url) {
@@ -174,6 +171,7 @@ function createMovieCard(movie) {
     poster.onerror = function () {
         this.onerror = null;
         this.style.display = "none";
+        console.error("Poster not found:", this.src);
     };
 
     const info = document.createElement("div");
