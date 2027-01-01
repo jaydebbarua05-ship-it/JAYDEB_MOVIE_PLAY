@@ -1,93 +1,167 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#090d16">
+
 <title>JAYDEB MOVIE PLAY</title>
 
+<link rel="stylesheet" href="style.css">
+
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;
- background:#090d16;
- color:#f4f6fb;
- font-family:Arial,sans-serif
+* {
+    box-sizing: border-box;
 }
-header{
- background:#111827;
- padding:23px;
- text-align:center;
- border-bottom:1px solid #263246
+
+body {
+    margin: 0;
+    background: #090d16;
+    color: #f4f6fb;
+    font-family: Arial, sans-serif;
 }
-h1{margin:0;color:#ff3434}
-header p{color:#aab6c8;margin:8px 0 0}
-main{width:min(1100px,94%);margin:25px auto}
-.top{display:flex;align-items:center;gap:12px}
-.categories{
- display:flex;
- gap:9px;
- overflow-x:auto;
- padding:12px 0;
- margin-top:10px;
- scrollbar-width:thin
+
+header {
+    background: #111827;
+    padding: 23px;
+    text-align: center;
+    border-bottom: 1px solid #263246;
 }
-.cat-btn{
- flex-shrink:0;
- border:1px solid #35445b;
- background:#141d2d;
- color:#e8edf6;
- padding:10px 15px;
- border-radius:20px;
- cursor:pointer;
- font-size:14px;
- font-weight:bold
+
+h1 {
+    margin: 0;
+    color: #ff3434;
 }
-.cat-btn.active{
- background:#e52632;
- border-color:#e52632;
- color:white
+
+header p {
+    color: #aab6c8;
+    margin: 8px 0 0;
 }
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fill,minmax(155px,1fr));
- gap:17px;
- margin-top:20px
+
+main {
+    width: min(1100px, 94%);
+    margin: 25px auto;
 }
-.movie{
- background:#141d2d;
- border:1px solid #29384e;
- border-radius:12px;
- overflow:hidden
+
+.top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
 }
-.poster{
- width:100%;
- aspect-ratio:2/3;
- object-fit:cover;
- background:#202b3b
+
+.top h2 {
+    margin: 0;
 }
-.noimg{
- aspect-ratio:2/3;
- display:grid;
- place-items:center;
- color:#8c9bb0
+
+.categories {
+    display: flex;
+    gap: 9px;
+    overflow-x: auto;
+    padding: 12px 0;
+    margin-top: 10px;
+    scrollbar-width: thin;
 }
-.info{padding:11px}
-.info h3{font-size:15px;margin:0 0 10px}
-.play{
- display:block;
- text-align:center;
- text-decoration:none;
- background:#e52632;
- color:white;
- padding:10px;
- border-radius:7px;
- font-weight:bold
+
+.cat-btn {
+    flex-shrink: 0;
+    border: 1px solid #35445b;
+    background: #141d2d;
+    color: #e8edf6;
+    padding: 10px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
 }
-.empty{
- color:#9aa8bb;
- text-align:center;
- padding:40px
+
+.cat-btn.active {
+    background: #e52632;
+    border-color: #e52632;
+    color: white;
+}
+
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+    gap: 17px;
+    margin-top: 20px;
+}
+
+.movie-card {
+    background: #141d2d;
+    border: 1px solid #29384e;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.movie-poster {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    background: #202b3b;
+}
+
+.movie-info {
+    padding: 11px;
+}
+
+.movie-title {
+    font-size: 15px;
+    margin: 0 0 8px;
+}
+
+.movie-meta {
+    font-size: 12px;
+    color: #aab6c8;
+    min-height: 15px;
+    margin: 0 0 10px;
+}
+
+.watch-btn {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    background: #e52632;
+    color: white;
+    padding: 10px;
+    border-radius: 7px;
+    font-weight: bold;
+}
+
+.watch-btn:hover {
+    background: #ff3440;
+}
+
+.empty-state {
+    color: #9aa8bb;
+    text-align: center;
+    padding: 40px;
+    grid-column: 1 / -1;
+}
+
+.search-box {
+    width: 100%;
+    margin-top: 18px;
+    padding: 13px;
+    border: 1px solid #35445b;
+    border-radius: 8px;
+    background: #141d2d;
+    color: white;
+    font-size: 15px;
+    outline: none;
+}
+
+.search-box:focus {
+    border-color: #e52632;
+}
+
+@media(max-width: 400px) {
+    .movie-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
 }
 </style>
 </head>
@@ -95,104 +169,171 @@ main{width:min(1100px,94%);margin:25px auto}
 <body>
 
 <header>
-<h1>🎬 JAYDEB MOVIE PLAY</h1>
-<p>Watch your movie collection</p>
+    <h1>🎬 JAYDEB MOVIE PLAY</h1>
+    <p>Watch your movie collection</p>
 </header>
 
 <main>
 
-<div class="top">
-<h2>Movies</h2>
-</div>
+    <div class="top">
+        <h2>Movies</h2>
+    </div>
 
-<div class="categories" id="categories">
-<button class="cat-btn active" data-category="all">All Movies</button>
-<button class="cat-btn" data-category="Bollywood">Bollywood</button>
-<button class="cat-btn" data-category="Hollywood">Hollywood</button>
-<button class="cat-btn" data-category="Bhojpuri">Bhojpuri</button>
-<button class="cat-btn" data-category="Odia">Odia</button>
-<button class="cat-btn" data-category="South Indian">South Indian</button>
-<button class="cat-btn" data-category="Bengali">Bengali</button>
-<button class="cat-btn" data-category="Punjabi">Punjabi</button>
-<button class="cat-btn" data-category="Cartoon Movies">Cartoon Movies</button>
-<button class="cat-btn" data-category="Web Series">Web Series</button>
-<button class="cat-btn" data-category="Hindi Dubbed">Hindi Dubbed</button>
-</div>
+    <input
+        type="search"
+        id="searchInput"
+        class="search-box"
+        placeholder="Search movies..."
+        autocomplete="off"
+    >
 
-{% if movies %}
-<div class="grid" id="movieGrid">
+    <div class="categories" id="categories">
 
-{% for m in movies %}
-<article class="movie" data-category="{{m.category|default('', true)}}">
+        <button class="cat-btn active" data-category="all">
+            All Movies
+        </button>
 
-{% if m.poster %}
-<img class="poster" src="{{m.poster}}" alt="{{m.title}} poster">
-{% else %}
-<div class="noimg">No Poster</div>
-{% endif %}
+        <button class="cat-btn" data-category="Bollywood">
+            Bollywood
+        </button>
 
-<div class="info">
-<h3>{{m.title}}</h3>
-<a class="play" href="{{url_for('watch',movie_id=m.id)}}">
-▶ PLAY
-</a>
-</div>
+        <button class="cat-btn" data-category="Hollywood">
+            Hollywood
+        </button>
 
-</article>
-{% endfor %}
+        <button class="cat-btn" data-category="Bhojpuri">
+            Bhojpuri
+        </button>
 
-</div>
-<div class="empty" id="noMovies" style="display:none">
-इस Category में अभी कोई Movie नहीं है।
-</div>
-{% else %}
-<div class="empty">
-अभी कोई Movie नहीं जोड़ी गई है।
-</div>
-{% endif %}
+        <button class="cat-btn" data-category="Odia">
+            Odia
+        </button>
+
+        <button class="cat-btn" data-category="South Indian">
+            South Indian
+        </button>
+
+        <button class="cat-btn" data-category="Bengali">
+            Bengali
+        </button>
+
+        <button class="cat-btn" data-category="Punjabi">
+            Punjabi
+        </button>
+
+        <button class="cat-btn" data-category="Cartoon Movies">
+            Cartoon Movies
+        </button>
+
+        <button class="cat-btn" data-category="Web Series">
+            Web Series
+        </button>
+
+        <button class="cat-btn" data-category="Hindi Dubbed">
+            Hindi Dubbed
+        </button>
+
+    </div>
+
+    <!-- MOVIES LOAD HERE -->
+    <div class="movie-grid" id="movieList">
+        <div class="empty-state">Loading Movies...</div>
+    </div>
 
 </main>
 
+<script src="script.js"></script>
+
 <script>
-const buttons = document.querySelectorAll(".cat-btn");
-const movies = document.querySelectorAll(".movie");
-const noMovies = document.getElementById("noMovies");
+(() => {
 
-function normalizeCategory(value){
- value = (value || "").trim().toLowerCase();
+    const buttons = document.querySelectorAll(".cat-btn");
+    const searchInput = document.getElementById("searchInput");
 
- if(value === "bollywood movies") return "bollywood";
- if(value === "cartoon" || value === "cartoons") return "cartoon movies";
- if(value === "south" || value === "south indian movies") return "south indian";
+    let allMovies = [];
+    let selectedCategory = "all";
+    let searchKeyword = "";
 
- return value;
-}
+    function normalizeCategory(value) {
 
-buttons.forEach(button => {
- button.addEventListener("click", function(){
+        value = (value || "").trim().toLowerCase();
 
- buttons.forEach(b => b.classList.remove("active"));
- this.classList.add("active");
+        if (value === "bollywood movies") return "bollywood";
 
- const selected = normalizeCategory(this.dataset.category);
- let visibleCount = 0;
+        if (value === "cartoon" || value === "cartoons") {
+            return "cartoon movies";
+        }
 
- movies.forEach(movie => {
- const category = normalizeCategory(movie.dataset.category);
+        if (
+            value === "south" ||
+            value === "south indian movies"
+        ) {
+            return "south indian";
+        }
 
- const show = selected === "all" || category === selected;
+        return value;
+    }
 
- movie.style.display = show ? "" : "none";
+    function filterMovies() {
 
- if(show) visibleCount++;
- });
+        const filtered = allMovies.filter(movie => {
 
- if(noMovies){
- noMovies.style.display = visibleCount === 0 ? "block" : "none";
- }
+            const category = normalizeCategory(movie.category);
 
- });
-});
+            const categoryMatch =
+                selectedCategory === "all" ||
+                category === normalizeCategory(selectedCategory);
+
+            const searchableText = [
+                movie.title,
+                movie.category,
+                movie.language,
+                movie.year
+            ].filter(Boolean).join(" ").toLowerCase();
+
+            const searchMatch =
+                searchableText.includes(searchKeyword);
+
+            return categoryMatch && searchMatch;
+        });
+
+        displayMovies(filtered);
+    }
+
+    async function initializeCategories() {
+
+        allMovies = await getMovies();
+
+        filterMovies();
+    }
+
+    buttons.forEach(button => {
+
+        button.addEventListener("click", function() {
+
+            buttons.forEach(item => {
+                item.classList.remove("active");
+            });
+
+            this.classList.add("active");
+
+            selectedCategory = this.dataset.category || "all";
+
+            filterMovies();
+        });
+
+    });
+
+    searchInput.addEventListener("input", function() {
+
+        searchKeyword = this.value.toLowerCase().trim();
+
+        filterMovies();
+    });
+
+    initializeCategories();
+
+})();
 </script>
 
 </body>
