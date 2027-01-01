@@ -5,6 +5,7 @@
 
 const MOVIES_API = "./data/movies.json";
 const POSTER_FOLDER = "./posters/";
+const DEFAULT_POSTER = "./posters/default.jpg";
 
 // -------------------------------------
 // LOAD MOVIES
@@ -12,7 +13,10 @@ const POSTER_FOLDER = "./posters/";
 
 async function getMovies() {
     try {
-        const response = await fetch(MOVIES_API + "?t=" + Date.now());
+        const response = await fetch(
+            MOVIES_API + "?t=" + Date.now(),
+            { cache: "no-store" }
+        );
 
         if (!response.ok) {
             throw new Error("Movies data not found");
@@ -20,7 +24,11 @@ async function getMovies() {
 
         const data = await response.json();
 
-        return Array.isArray(data) ? data : (data.movies || []);
+        if (Array.isArray(data)) {
+            return data;
+        }
+
+        return Array.isArray(data.movies) ? data.movies : [];
 
     } catch (error) {
         console.error("Movie loading error:", error);
@@ -37,31 +45,46 @@ function getYouTubeID(url) {
 
     try {
         const parsed = new URL(url);
+        const host = parsed.hostname.toLowerCase();
 
-        if (parsed.hostname.includes("youtu.be")) {
-            return parsed.pathname.slice(1).split("/")[0];
+        const validHosts = [
+            "youtube.com",
+            "www.youtube.com",
+            "m.youtube.com",
+            "youtube-nocookie.com",
+            "www.youtube-nocookie.com",
+            "youtu.be",
+            "www.youtu.be"
+        ];
+
+        if (!validHosts.includes(host)) {
+            return "";
         }
 
-        if (
-            parsed.hostname.includes("youtube.com") ||
-            parsed.hostname.includes("youtube-nocookie.com")
-        ) {
-            if (parsed.pathname === "/watch") {
-                return parsed.searchParams.get("v") || "";
-            }
+        let videoId = "";
 
-            const parts = parsed.pathname.split("/");
+        if (host.endsWith("youtu.be")) {
+            videoId = parsed.pathname.split("/").filter(Boolean)[0] || "";
+        } else if (parsed.pathname === "/watch") {
+            videoId = parsed.searchParams.get("v") || "";
+        } else {
+            const parts = parsed.pathname.split("/").filter(Boolean);
 
-            if (["embed", "shorts", "live"].includes(parts[1])) {
-                return parts[2] || "";
+            if (
+                ["embed", "shorts", "live"].includes(parts[0])
+            ) {
+                videoId = parts[1] || "";
             }
         }
+
+        return /^[a-zA-Z0-9_-]{11}$/.test(videoId)
+            ? videoId
+            : "";
 
     } catch (error) {
-        console.error("Invalid YouTube URL");
+        console.error("Invalid YouTube URL:", error);
+        return "";
     }
-
-    return "";
 }
 
 // -------------------------------------
@@ -87,10 +110,13 @@ function getPoster(movie) {
     }
 
     if (movie.poster) {
-        return POSTER_FOLDER + movie.poster;
+        return POSTER_FOLDER + movie.poster
+            .split("/")
+            .map(encodeURIComponent)
+            .join("/");
     }
 
-    return "./posters/default.jpg";
+    return DEFAULT_POSTER;
 }
 
 // -------------------------------------
@@ -109,7 +135,7 @@ function createMovieCard(movie) {
 
     poster.onerror = function () {
         this.onerror = null;
-        this.src = "./posters/default.jpg";
+        this.src = DEFAULT_POSTER;
     };
 
     const info = document.createElement("div");
@@ -130,8 +156,9 @@ function createMovieCard(movie) {
 
     const button = document.createElement("a");
     button.className = "watch-btn";
+
     button.href = "./watch.html?id=" +
-        encodeURIComponent(movie.id || "");
+        encodeURIComponent(movie.id ?? "");
 
     button.textContent = "▶ WATCH NOW";
 
@@ -150,13 +177,16 @@ async function displayMovies(list = null) {
 
     if (!container) return;
 
-    const movies = list || await getMovies();
+    const movies = list === null ? await getMovies() : list;
 
     container.replaceChildren();
 
     if (!movies.length) {
-        container.innerHTML =
-            '<div class="empty-state">No Movies Available</div>';
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = "No Movies Available";
+
+        container.appendChild(empty);
         return;
     }
 
@@ -184,7 +214,7 @@ async function searchMovies() {
             movie.category,
             movie.language,
             movie.year
-        ].join(" ").toLowerCase();
+        ].filter(Boolean).join(" ").toLowerCase();
 
         return text.includes(keyword);
     });
@@ -200,7 +230,17 @@ async function loadWatchMovie() {
     const params = new URLSearchParams(window.location.search);
     const movieId = params.get("id");
 
-    if (!movieId) return;
+    const title = document.getElementById("watchTitle");
+    const description = document.getElementById("watchDescription");
+
+    const player =
+        document.getElementById("videoPlayer") ||
+        document.getElementById("moviePlayer");
+
+    if (!movieId) {
+        if (title) title.textContent = "Movie ID Missing";
+        return;
+    }
 
     const movies = await getMovies();
 
@@ -209,35 +249,80 @@ async function loadWatchMovie() {
     );
 
     if (!movie) {
-        const title = document.getElementById("watchTitle");
-
         if (title) title.textContent = "Movie Not Found";
+
+        if (player) {
+            player.replaceChildren();
+        }
 
         return;
     }
 
-    const title = document.getElementById("watchTitle");
-    const description = document.getElementById("watchDescription");
-    const player = document.getElementById("videoPlayer");
+    if (title) {
+        title.textContent = movie.title || "Movie";
+    }
 
-    if (title) title.textContent = movie.title || "Movie";
+    document.title =
+        (movie.title || "Movie") + " - JAYDEB MOVIE PLAY";
 
     if (description) {
         description.textContent = movie.description || "";
     }
 
-    if (player) {
-        const embed = getYouTubeEmbed(movie.youtube_url);
-
-        if (embed) {
-            player.src = embed;
-            player.allow =
-                "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-            player.allowFullscreen = true;
-        } else {
-            player.removeAttribute("src");
-        }
+    if (!player) {
+        console.error("Video player element not found");
+        return;
     }
+
+    player.replaceChildren();
+
+    // Support both old and new JSON field names
+    const videoLink =
+        movie.youtube_url ||
+        movie.video_link ||
+        "";
+
+    const youtubeEmbed = getYouTubeEmbed(videoLink);
+
+    // YOUTUBE VIDEO
+    if (youtubeEmbed) {
+        const iframe = document.createElement("iframe");
+
+        iframe.src = youtubeEmbed;
+        iframe.title = movie.title || "Movie Player";
+        iframe.allow =
+            "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+        iframe.allowFullscreen = true;
+        iframe.referrerPolicy = "strict-origin-when-cross-origin";
+
+        player.appendChild(iframe);
+        return;
+    }
+
+    // DIRECT MP4 VIDEO
+    if (
+        /^https?:\/\//i.test(videoLink) &&
+        /\.mp4(?:$|[?#])/i.test(videoLink)
+    ) {
+        const video = document.createElement("video");
+
+        video.src = videoLink;
+        video.controls = true;
+        video.playsInline = true;
+        video.preload = "metadata";
+        video.poster = getPoster(movie);
+
+        player.appendChild(video);
+        return;
+    }
+
+    // INVALID OR MISSING VIDEO LINK
+    const message = document.createElement("p");
+
+    message.className = "empty-state";
+    message.textContent = "Video Not Available";
+
+    player.appendChild(message);
 }
 
 // -------------------------------------
@@ -246,17 +331,23 @@ async function loadWatchMovie() {
 
 document.addEventListener("DOMContentLoaded", () => {
 
+    // HOME PAGE
     if (document.getElementById("movieList")) {
         displayMovies();
     }
 
+    // SEARCH
     const search = document.getElementById("searchInput");
 
     if (search) {
         search.addEventListener("input", searchMovies);
     }
 
-    if (document.getElementById("videoPlayer")) {
+    // WATCH PAGE
+    if (
+        document.getElementById("videoPlayer") ||
+        document.getElementById("moviePlayer")
+    ) {
         loadWatchMovie();
     }
 
