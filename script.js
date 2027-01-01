@@ -130,7 +130,7 @@ function getPoster(movie) {
     }
 
     if (title.includes("bhool bhulaiyaa")) {
-        return POSTER_FOLDER + "Bhool_Bhulaiyaa.jpeg";
+        return POSTER_FOLDER + "Bhool_Bhulaiyaa.jpg";
     }
 
     if (title.includes("shaapit")) {
