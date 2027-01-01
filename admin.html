@@ -1,1 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d18">
 
+<title>Admin Panel - JAYDEB MOVIE PLAY</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+.admin-header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-bottom:25px;
+}
+
+.admin-form {
+    max-width:750px;
+    margin:auto;
+}
+
+.message {
+    padding:12px;
+    margin:15px 0;
+    border-radius:7px;
+    display:none;
+}
+
+.message.success {
+    display:block;
+    background:#123d2c;
+    color:#8dffc5;
+}
+
+.message.error {
+    display:block;
+    background:#4b1c24;
+    color:#ffb5bd;
+}
+
+.preview {
+    width:140px;
+    aspect-ratio:2/3;
+    object-fit:cover;
+    border-radius:8px;
+    margin-top:10px;
+    display:none;
+}
+
+.admin-note {
+    background:#17243a;
+    padding:15px;
+    border-radius:8px;
+    color:#aab6c8;
+    margin-bottom:20px;
+    font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <a href="index.html" class="logo">JAYDEB MOVIE PLAY</a>
+    <a href="dashboard.html" class="btn btn-secondary">Dashboard</a>
+</header>
+
+<main class="container">
+
+<div class="admin-header">
+    <h2>Movie Management</h2>
+    <a href="index.html" class="btn btn-secondary">View Website</a>
+</div>
+
+<div class="admin-note">
+    यहां मूवी की जानकारी और YouTube वीडियो लिंक दर्ज करें।
+    GitHub पर सेव करने के लिए सुरक्षित GitHub Actions सिस्टम
+    अभी अलग से जोड़ना होगा।
+</div>
+
+<section class="form-box admin-form">
+
+<h2>Add New Movie</h2>
+
+<div id="message" class="message"></div>
+
+<form id="movieForm">
+
+    <div class="form-group">
+        <label for="movieId">Movie ID</label>
+        <input
+            type="text"
+            id="movieId"
+            placeholder="Example: 101"
+            required
+        >
+    </div>
+
+    <div class="form-group">
+        <label for="movieTitle">Movie Name</label>
+        <input
+            type="text"
+            id="movieTitle"
+            placeholder="Enter movie name"
+            required
+        >
+    </div>
+
+    <div class="form-group">
+        <label for="movieYear">Release Year</label>
+        <input
+            type="number"
+            id="movieYear"
+            placeholder="2027"
+        >
+    </div>
+
+    <div class="form-group">
+        <label for="movieCategory">Category</label>
+        <select id="movieCategory">
+            <option value="Action">Action</option>
+            <option value="Comedy">Comedy</option>
+            <option value="Drama">Drama</option>
+            <option value="Romance">Romance</option>
+            <option value="Horror">Horror</option>
+            <option value="Thriller">Thriller</option>
+            <option value="Other">Other</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="movieLanguage">Language</label>
+        <select id="movieLanguage">
+            <option value="Hindi">Hindi</option>
+            <option value="English">English</option>
+            <option value="Odia">Odia</option>
+            <option value="Bengali">Bengali</option>
+            <option value="Other">Other</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="moviePoster">Movie Poster</label>
+        <input
+            type="file"
+            id="moviePoster"
+            accept="image/jpeg,image/png,image/webp"
+        >
+        <img id="posterPreview" class="preview" alt="Poster Preview">
+    </div>
+
+    <div class="form-group">
+        <label for="youtubeUrl">YouTube Video URL</label>
+        <input
+            type="url"
+            id="youtubeUrl"
+            placeholder="https://www.youtube.com/watch?v=..."
+            required
+        >
+    </div>
+
+    <div class="form-group">
+        <label for="movieDescription">Description</label>
+        <textarea
+            id="movieDescription"
+            rows="5"
+            placeholder="Enter movie description"
+        ></textarea>
+    </div>
+
+    <button type="submit" class="btn">
+        Save Movie
+    </button>
+
+</form>
+</section>
+
+</main>
+
+<footer class="footer">
+    © 2027 JAYDEB MOVIE PLAY
+</footer>
+
+<script>
+const posterInput = document.getElementById("moviePoster");
+const preview = document.getElementById("posterPreview");
+const form = document.getElementById("movieForm");
+const message = document.getElementById("message");
+
+posterInput.addEventListener("change", function() {
+
+    const file = this.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+        showMessage("Please select an image file.", "error");
+        this.value = "";
+        return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+        showMessage("Poster must be under 5 MB.", "error");
+        this.value = "";
+        return;
+    }
+
+    preview.src = URL.createObjectURL(file);
+    preview.style.display = "block";
+
+});
+
+function showMessage(text, type) {
+    message.textContent = text;
+    message.className = "message " + type;
+}
+
+form.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    showMessage(
+        "Form ready. GitHub Actions integration is required to securely save movies and posters to GitHub.",
+        "error"
+    );
+
+});
+</script>
+
+</body>
+</html>
